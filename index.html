@@ -105,16 +105,28 @@ input{
     <div id="cards"></div>
 </div>
 
+<div class="panel">
+    <h3>あとで見る</h3>
+
+    <div id="laterCards"></div>
+</div>
+
+<div class="panel">
+    <h3>今日はやらない</h3>
+
+    <div id="skipCards"></div>
+</div>
+
 <script>
 
 let mood = "";
 
 let tasks = [
-    "🌱 アガベ観察",
-    "📖 本を2ページ読む",
-    "🎯 ダーツ10分",
-    "♨ 湯船に入る",
-    "🚶 散歩する"
+    "アガベ水やり",
+    "本を2ページ読む",
+    "ダーツ10分",
+    "10分勉強",
+    "散歩する"
 ];
 
 function setMood(selected){
@@ -194,8 +206,16 @@ function drawCards(){
             <button onclick="this.parentElement.remove()">
 できた
 </button>
-            <button class="secondary">あとで</button>
-            <button class="secondary">今日は無理</button>
+
+<button class="secondary"
+onclick="moveToLater(this)">
+あとで
+</button>
+
+<button class="secondary"
+onclick="moveToSkip(this)">
+今日は無理
+</button>
         `;
 
         cards.appendChild(div);
@@ -204,6 +224,28 @@ function drawCards(){
 }
 
 renderTasks();
+
+function moveToLater(button){
+
+    const card = button.parentElement;
+
+    document
+        .getElementById("laterCards")
+        .appendChild(card);
+
+    card.style.opacity = "0.6";
+}
+
+function moveToSkip(button){
+
+    const card = button.parentElement;
+
+    document
+        .getElementById("skipCards")
+        .appendChild(card);
+
+    card.style.opacity = "0.4";
+}
 
 </script>
 
