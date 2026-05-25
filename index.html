@@ -191,7 +191,9 @@ function drawCards(){
         div.innerHTML = `
             <div class="card-title">${task}</div>
 
-            <button>できた</button>
+            <button onclick="this.parentElement.remove()">
+できた
+</button>
             <button class="secondary">あとで</button>
             <button class="secondary">今日は無理</button>
         `;
