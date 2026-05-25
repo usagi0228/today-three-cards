@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>今日の3枚</title>
+
+<style>
+body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,sans-serif;
+    background:#1d2b22;
+    color:#f2f2ea;
+    padding:20px;
+}
+
+h1{
+    font-size:32px;
+    margin-bottom:5px;
+}
+
+.subtitle{
+    opacity:0.7;
+    margin-bottom:25px;
+}
+
+.panel{
+    background:#2d3d33;
+    border-radius:18px;
+    padding:16px;
+    margin-bottom:20px;
+}
+
+.card{
+    background:#3b4d42;
+    border-radius:16px;
+    padding:16px;
+    margin-top:12px;
+}
+
+.card-title{
+    font-size:18px;
+    margin-bottom:12px;
+}
+
+button{
+    border:none;
+    border-radius:12px;
+    padding:10px 14px;
+    margin-right:8px;
+    margin-top:8px;
+    background:#7fa488;
+    color:#132018;
+    font-weight:bold;
+}
+
+.secondary{
+    background:#5c6d63;
+    color:white;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:12px;
+    margin-top:10px;
+    box-sizing:border-box;
+}
+</style>
+</head>
+
+<body>
+
+<h1>今日の3枚</h1>
+<div class="subtitle">
+脳に優しいデッキ式タスク管理
+</div>
+
+<div class="panel">
+    <h3>気力モード</h3>
+
+    <button onclick="setMood('🌫 霧')">🌫 霧</button>
+    <button onclick="setMood('🌤 普通')">🌤 普通</button>
+    <button onclick="setMood('☀ 元気')">☀ 元気</button>
+
+    <p id="moodText">現在：未選択</p>
+</div>
+
+<div class="panel">
+    <h3>母艦リスト</h3>
+
+    <input id="taskInput" placeholder="やりたいことを追加">
+
+    <button onclick="addTask()">追加</button>
+
+    <div id="taskList"></div>
+</div>
+
+<div class="panel">
+    <h3>今日のデッキ</h3>
+
+    <button onclick="drawCards()">カードを引く</button>
+
+    <div id="cards"></div>
+</div>
+
+<script>
+
+let mood = "";
+
+let tasks = [
+    "🌱 アガベ観察",
+    "📖 本を2ページ読む",
+    "🎯 ダーツ10分",
+    "♨ 湯船に入る",
+    "🚶 散歩する"
+];
+
+function setMood(selected){
+    mood = selected;
+    document.getElementById("moodText").innerText =
+        "現在：" + mood;
+}
+
+function addTask(){
+
+    const input =
+        document.getElementById("taskInput");
+
+    if(input.value !== ""){
+        tasks.push(input.value);
+
+        input.value = "";
+
+        renderTasks();
+    }
+}
+
+function renderTasks(){
+
+    const list =
+        document.getElementById("taskList");
+
+    list.innerHTML = "";
+
+    tasks.forEach(task => {
+
+        const div = document.createElement("div");
+
+        div.className = "card";
+
+        div.innerHTML = `
+            <div class="card-title">${task}</div>
+        `;
+
+        list.appendChild(div);
+
+    });
+}
+
+function drawCards(){
+
+    const cards =
+        document.getElementById("cards");
+
+    cards.innerHTML = "";
+
+    let count = 3;
+
+    if(mood.includes("霧")){
+        count = 2;
+    }
+
+    if(mood.includes("元気")){
+        count = 5;
+    }
+
+    const shuffled =
+        [...tasks].sort(() => 0.5 - Math.random());
+
+    const selected =
+        shuffled.slice(0, count);
+
+    selected.forEach(task => {
+
+        const div = document.createElement("div");
+
+        div.className = "card";
+
+        div.innerHTML = `
+            <div class="card-title">${task}</div>
+
+            <button>できた</button>
+            <button class="secondary">あとで</button>
+            <button class="secondary">今日は無理</button>
+        `;
+
+        cards.appendChild(div);
+
+    });
+}
+
+renderTasks();
+
+</script>
+
+</body>
+</html>
